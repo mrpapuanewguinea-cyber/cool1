@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Message</title>
+  <style>
+    /* =======================
+       Customize Theme Colors
+       ======================= */
+    :root {
+      --bg-color-start: #FFDAB9; /* Sunrise starting color */
+      --bg-color-end: #FF4500;   /* Sunrise ending color */
+      --text-color: #ffffff;
+      --firework-color: #FFD700;
+    }
+
+    /* =======================
+       General Styles
+       ======================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(0deg, var(--bg-color-start), var(--bg-color-end));
+      animation: bgAnimate 10s ease-in-out infinite alternate;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: var(--text-color);
+      text-align: center;
+      animation: textAnimate 3s ease-in-out infinite alternate;
+    }
+
+    /* =======================
+       Animations
+       ======================= */
+    @keyframes bgAnimate {
+      0% { background: linear-gradient(0deg, var(--bg-color-start), var(--bg-color-end)); }
+      50% { background: linear-gradient(45deg, var(--bg-color-end), var(--bg-color-start)); }
+      100% { background: linear-gradient(90deg, var(--bg-color-start), var(--bg-color-end)); }
+    }
+
+    @keyframes textAnimate {
+      0% { transform: scale(1); opacity: 1; color: var(--text-color); }
+      50% { transform: scale(1.2) rotate(5deg); opacity: 0.8; color: #FFD700; }
+      100% { transform: scale(1); opacity: 1; color: var(--text-color); }
+    }
+
+    /* =======================
+       Firework Styles
+       ======================= */
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background-color: var(--firework-color);
+      border-radius: 50%;
+      animation: fireworkAnim 1.5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fireworkAnim {
+      0% { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+    }
+
+    /* =======================
+       Responsive Text
+       ======================= */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================
+       Customizable Message
+       ======================= -->
+  <h1 id="animatedMessage">Yumi sta lo ples ohh</h1>
+
+  <script>
+    // =======================
+    // Firework Animation Script
+    // =======================
+    const createFirework = () => {
+      const firework = document.createElement('div');
+      firework.classList.add('firework');
+
+      // Random position for fireworks
+      const x = (Math.random() - 0.5) * window.innerWidth;
+      const y = (Math.random() - 0.5) * window.innerHeight;
+      firework.style.setProperty('--x', `${x}px`);
+      firework.style.setProperty('--y', `${y}px`);
+
+      document.body.appendChild(firework);
+
+      // Remove firework after animation
+      setTimeout(() => firework.remove(), 1500);
+    };
+
+    // Launch fireworks every 500ms
+    setInterval(createFirework, 500);
+
+    // =======================
+    // Optional: Change Message Dynamically
+    // =======================
+    // const message = "Your new message here!";
+    // document.getElementById('animatedMessage').textContent = message;
+  </script>
+</body>
+</html>
